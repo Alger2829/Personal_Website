@@ -8,3 +8,4 @@ jsconfig.json
 .eslintrc.json
 next.config.mjs
 *.mp4
+!profile_hq.mp4
