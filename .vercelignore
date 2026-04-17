@@ -1,0 +1,10 @@
+node_modules
+.next
+app
+components
+package.json
+package-lock.json
+jsconfig.json
+.eslintrc.json
+next.config.mjs
+*.mp4
