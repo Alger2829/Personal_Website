@@ -1011,7 +1011,7 @@
 
     <div class="project-list" role="list">
 
-      <article class="proj" id="p1" role="listitem" tabindex="0">
+      <article class="proj" id="p1" role="listitem" tabindex="0" data-href="https://github.com/Alger2829">
         <div class="proj-bg" aria-hidden="true"></div>
         <div class="proj-num">I</div>
         <div class="proj-info">
@@ -1028,7 +1028,7 @@
         <div class="proj-arrow" aria-hidden="true">→</div>
       </article>
 
-      <article class="proj" id="p2" role="listitem" tabindex="0">
+      <article class="proj" id="p2" role="listitem" tabindex="0" data-href="https://github.com/Alger2829/contactless-display">
         <div class="proj-bg" aria-hidden="true"></div>
         <div class="proj-num">II</div>
         <div class="proj-info">
@@ -1045,7 +1045,7 @@
         <div class="proj-arrow" aria-hidden="true">→</div>
       </article>
 
-      <article class="proj" id="p3" role="listitem" tabindex="0">
+      <article class="proj" id="p3" role="listitem" tabindex="0" data-href="https://github.com/Alger2829/homomorphic-encryption">
         <div class="proj-bg" aria-hidden="true"></div>
         <div class="proj-num">III</div>
         <div class="proj-info">
@@ -1061,7 +1061,7 @@
         <div class="proj-arrow" aria-hidden="true">→</div>
       </article>
 
-      <article class="proj" id="p4" role="listitem" tabindex="0">
+      <article class="proj" id="p4" role="listitem" tabindex="0" data-href="https://github.com/Alger2829/inside-immune">
         <div class="proj-bg" aria-hidden="true"></div>
         <div class="proj-num">IV</div>
         <div class="proj-info">
@@ -1122,7 +1122,7 @@
     </a>
     <div class="socials" id="socials">
       <a href="https://github.com/Alger2829" class="social-a" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="#" class="social-a" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/algerdacosta/" class="social-a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="#" class="social-a" rel="noopener noreferrer">Twitter / X</a>
     </div>
     <p class="contact-footer">© 2026 Alger Da Costa &mdash; Engineered with intent</p>
@@ -1452,10 +1452,26 @@
   /* ============================================================
      7. MICRO-INTERACTION: project keyboard nav
   ============================================================ */
-  document.querySelectorAll('.proj').forEach(p => {
+  document.querySelectorAll('.proj[data-href]').forEach(p => {
+    const url = p.getAttribute('data-href');
+
+    // Pointer cursor on clickable projects
+    p.style.cursor = 'pointer';
+
+    // Click → open GitHub
+    p.addEventListener('click', () => window.open(url, '_blank', 'noopener,noreferrer'));
+
+    // Keyboard: Enter / Space
     p.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') p.click();
+      if (e.key === 'Enter' || e.key === ' ') window.open(url, '_blank', 'noopener,noreferrer');
     });
+
+    // Swap arrow to indicate external link on hover
+    const arrow = p.querySelector('.proj-arrow');
+    if (arrow) {
+      p.addEventListener('mouseenter', () => { arrow.textContent = '↗'; });
+      p.addEventListener('mouseleave', () => { arrow.textContent = '→'; });
+    }
   });
 
   /* ============================================================
